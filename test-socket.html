@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Монитор Склада (Real-time)</h2>
+  <ul id="messages"></ul>
+
+  <script src="http://localhost:5000/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io('http://localhost:5000');
+
+    // Слушаем событие 'notification', которое отправляет наш бекенд
+    socket.on('notification', (data) => {
+      const li = document.createElement('li');
+      li.textContent = data.message + " (Остаток: " + data.product.stock + ")";
+      li.style.color = "green";
+      document.getElementById('messages').prepend(li);
+    });
+  </script>
+</body>
+</html>
